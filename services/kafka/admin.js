@@ -1,0 +1,23 @@
+import {Kafka} from "kafka";
+
+
+const kafka=new Kafka({
+    clientId:"kafka-service",
+    brokers:"localhost:9094"
+})
+
+const admin=kafka.admin()
+
+const run=async()=>{
+    await admin.connect()
+    await admin.createTopic({
+        topics:[
+           { topics:"payment-successful"},
+           { topics:"order-successful"}
+        ]
+    })
+};
+
+run()
+
+// timing:30:00
